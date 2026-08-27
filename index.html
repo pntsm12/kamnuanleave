@@ -32,6 +32,15 @@ header{position:sticky;top:0;z-index:100;height:52px;display:flex;align-items:ce
 .logo-en{font-size:9px;font-weight:600;color:#96938C;letter-spacing:2px;}
 .back-btn{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 10px;border:1px solid var(--b0);border-radius:8px;background:#FFFFFF;font-family:'Sarabun',sans-serif;font-size:12px;font-weight:500;color:#52504C;text-decoration:none;white-space:nowrap;}
 .back-btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.menu-wrap{position:relative;flex-shrink:0;}
+.menu-btn{width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--b0);border-radius:8px;background:#FFFFFF;cursor:pointer;padding:0;transition:transform .1s ease;}
+.menu-btn:active{transform:scale(.94);}
+.menu-btn svg{width:16px;height:16px;stroke:#52504C;stroke-width:2;stroke-linecap:round;}
+.menu-panel{position:absolute;top:44px;right:0;min-width:190px;background:#FFFFFF;border:1px solid var(--b0);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,0.14);padding:6px;opacity:0;transform:scale(.96) translateY(-4px);transform-origin:top right;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:200;}
+.menu-panel.open{opacity:1;transform:scale(1) translateY(0);pointer-events:auto;}
+.menu-panel a{display:block;padding:11px 12px;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:13px;color:#18181A;text-decoration:none;}
+.menu-panel a:active{background:#EFEFEC;}
+@media(hover:hover){.menu-panel a:hover{background:#EFEFEC;}}
 .page{width:100%;max-width:600px;margin:0 auto;padding:20px 16px 80px;}
 .page-hd{margin-bottom:20px;}
 .page-hd h1{font-family:'Noto Serif Thai',serif;font-size:clamp(20px,5vw,26px);font-weight:700;color:#18181A;line-height:1.2;}
@@ -68,10 +77,14 @@ header{position:sticky;top:0;z-index:100;height:52px;display:flex;align-items:ce
 .inp-wrap:focus-within{border-color:#18181A;}
 .inp-wrap input{flex:1;min-width:0;width:0;height:44px;padding:0 10px;border:none;background:transparent;font-family:'Sarabun',sans-serif;font-size:16px;color:#18181A;outline:none;}
 .inp-sfx{display:flex;align-items:center;padding:0 10px;background:#EFEFEC;font-size:13px;color:#96938C;white-space:nowrap;flex-shrink:0;border-left:1px solid var(--b0);}
-.btn-calc{width:100%;height:50px;margin-top:4px;background:#18181A;color:#FFFFFF;border:none;border-radius:var(--r-lg);font-family:'Sarabun',sans-serif;font-size:16px;font-weight:600;cursor:pointer;}
+.btn-calc{width:100%;height:50px;margin-top:4px;background:#18181A;color:#FFFFFF;border:none;border-radius:var(--r-lg);font-family:'Sarabun',sans-serif;font-size:16px;font-weight:600;cursor:pointer;transition:transform .1s ease;}
+.btn-calc:active{transform:scale(.97);}
 .err-msg{display:none;margin-top:10px;font-size:13px;color:#DC2626;text-align:center;}
 
 .result-box{display:none;margin-top:16px;}
+.result-box.show{animation:resultIn .35s ease both;}
+@keyframes resultIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@media(prefers-reduced-motion:reduce){.result-box.show{animation:none;}}
 .result-top{background:#18181A;color:#FFFFFF;border-radius:var(--r-lg);padding:20px 16px;text-align:center;}
 .result-label{font-size:13px;opacity:.7;margin-bottom:4px;}
 .result-num{font-family:'Noto Serif Thai',serif;font-size:42px;font-weight:700;line-height:1.1;}
@@ -95,8 +108,9 @@ header{position:sticky;top:0;z-index:100;height:52px;display:flex;align-items:ce
 .faq-a strong{color:#18181A;}
 .related-wrap{margin-top:28px;padding-top:24px;border-top:1px solid var(--b0);}
 .related-title{font-size:11px;font-weight:600;color:#96938C;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
-.related-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.related-card{display:flex;align-items:center;gap:10px;padding:12px;background:#FFFFFF;border:1px solid var(--b0);border-radius:var(--r);text-decoration:none;}
+.related-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
+.related-card{display:flex;align-items:center;gap:10px;padding:12px;background:#FFFFFF;border:1px solid var(--b0);border-radius:var(--r);text-decoration:none;transition:transform .1s ease;}
+.related-card:active{transform:scale(.97);}
 .related-ico{width:32px;height:32px;border-radius:8px;background:#18181A;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .related-ico svg{width:15px;height:15px;stroke:#FFFFFF;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
 .related-name{font-size:13px;font-weight:500;color:#18181A;}
@@ -127,6 +141,17 @@ footer a{color:#96938C;text-decoration:none;}
     <div class="logo-t"><span class="logo-th">คำนวณ</span><span class="logo-en">KAMNUAN</span></div>
   </a>
   <a class="back-btn" href="/"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>เครื่องมือทั้งหมด</a>
+  <div class="menu-wrap">
+    <button class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-label="เมนู" onclick="toggleMenu(event)" type="button">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="menu-panel" id="menuPanel" role="menu">
+      <a href="/about.html" role="menuitem">เกี่ยวกับเรา</a>
+      <a href="/privacy.html" role="menuitem">นโยบายความเป็นส่วนตัว</a>
+      <a href="/terms.html" role="menuitem">เงื่อนไข</a>
+      <a href="/contact.html" role="menuitem">ติดต่อ</a>
+    </div>
+  </div>
 </header>
 
 <div class="page">
@@ -189,12 +214,12 @@ footer a{color:#96938C;text-decoration:none;}
     <div class="card-body">
       <div class="field">
         <label class="lbl">บริษัทให้ลาพักร้อนกี่วันต่อปี</label>
-        <div class="inp-wrap"><input type="number" id="totalLeave" value="10" min="6" max="30" inputmode="numeric"><div class="inp-sfx">วัน/ปี</div></div>
+        <div class="inp-wrap"><input type="number" id="totalLeave" value="10" min="6" max="30" inputmode="numeric" oninput="invalidateResult()"><div class="inp-sfx">วัน/ปี</div></div>
       </div>
       <div class="field">
         <label class="lbl">เริ่มงานเดือนไหน</label>
         <div class="sel-wrap">
-          <select id="startMonth">
+          <select id="startMonth" onchange="invalidateResult()">
             <option value="">เลือกเดือน</option>
             <option value="1">มกราคม</option>
             <option value="2">กุมภาพันธ์</option>
@@ -219,7 +244,7 @@ footer a{color:#96938C;text-decoration:none;}
   <div class="result-box" id="resultBox">
     <div class="result-top">
       <div class="result-label">วันลาพักร้อนที่ได้ปีนี้</div>
-      <div><span class="result-num" id="r0days">—</span><span class="result-unit">วัน</span></div>
+      <div><span class="result-num" id="r0days">–</span><span class="result-unit">วัน</span></div>
       <div class="result-sub" id="r0sub"></div>
     </div>
   </div>
@@ -263,33 +288,66 @@ footer a{color:#96938C;text-decoration:none;}
   <div class="related-wrap">
     <div class="related-title">เครื่องมือที่เกี่ยวข้อง</div>
     <div class="related-grid">
-      <a class="related-card" href="/kamnuanngoenduean/"><div class="related-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="related-name">คำนวณเงินเดือนสุทธิ</span></a>
-      <a class="related-card" href="/kamnuanss/"><div class="related-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div><span class="related-name">คำนวณประกันสังคม</span></a>
-      <a class="related-card" href="/kamnuanwanklod/"><div class="related-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span class="related-name">คำนวณวันคลอด</span></a>
       <a class="related-card" href="/kamnuanot/"><div class="related-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="related-name">คำนวณ OT</span></a>
+      <a class="related-card" href="/kamnuanwan/"><div class="related-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span class="related-name">คำนวณวันที่</span></a>
     </div>
   </div>
 </div>
 
 <footer role="contentinfo">
-  <p>© 2569 คำนวณ · <a href="/">หน้าหลัก</a> · <a href="/about.html">เกี่ยวกับเรา</a> · <a href="/privacy.html">นโยบายความเป็นส่วนตัว</a> · <a href="/terms.html">เงื่อนไข</a> · <a href="/contact.html">ติดต่อ</a></p>
+  <p>© 2569 คำนวณ</p>
 </footer>
 
 <script>
 function toggleFaq(btn){const e=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!e));btn.nextElementSibling.classList.toggle('open',!e);}
+
+function toggleMenu(e){
+  e.stopPropagation();
+  const panel=document.getElementById('menuPanel');
+  const btn=document.getElementById('menuBtn');
+  const open=panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded',String(open));
+}
+document.addEventListener('click',function(e){
+  const panel=document.getElementById('menuPanel');
+  const btn=document.getElementById('menuBtn');
+  if(panel.classList.contains('open') && !panel.contains(e.target) && e.target!==btn){
+    panel.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+  }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    const panel=document.getElementById('menuPanel');
+    if(panel.classList.contains('open')){
+      panel.classList.remove('open');
+      document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+    }
+  }
+});
+
+function invalidateResult(){
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('resultBox').style.display='none';
+}
 
 function calcLeave(){
   const total=parseFloat(document.getElementById('totalLeave').value)||10;
   const startMonth=parseFloat(document.getElementById('startMonth').value);
   const err=document.getElementById('calcError');
   if(!startMonth){err.textContent='กรุณาเลือกเดือนเริ่มงาน';err.style.display='block';return;}
+  if(total<6||total>30){err.textContent='วันลาพักร้อนต่อปีต้องอยู่ระหว่าง 6-30 วัน';err.style.display='block';return;}
   err.style.display='none';
   const monthsWorked=13-startMonth;
   const days=Math.floor(total*monthsWorked/12);
   document.getElementById('r0days').textContent=days;
   document.getElementById('r0sub').textContent='ทำงาน '+monthsWorked+' เดือน จากสิทธิ '+total+' วัน/ปี';
+  gtag('event','calculate_click',{tool_name:'kamnuanleave'});
   const box=document.getElementById('resultBox');
+  box.classList.remove('show');
   box.style.display='block';
+  void box.offsetWidth;
+  box.classList.add('show');
   requestAnimationFrame(()=>box.scrollIntoView({behavior:'smooth',block:'nearest'}));
 }
 </script>
